@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+    <!--
+        These will be the models to generate material of,
+        put a list separated by comas no spaces
+    -->
+    <arg name="models_of_interest_list" default="demo_spam1" />
+    <!--
+     These will be the models that we will wait for to be present to start,
+      put a list separated by comas no spaces
+    -->
+    <arg name="models_to_be_list" default="demo_table1,demo_spam1" />
+
+    <arg name="number_of_elements" default="10" />
+    
+    <!-- Time system waits for the objects to setle after random spawn -->
+    <arg name="env_change_settle_time" default="0.25" />
+    <!-- Decide if you want to show the images or not. This has an impact in the time you spend waiting the image to be shown -->
+    <arg name="show_images" default="True" />
+    
+    <arg name="move_fetch_arm" default="False" />
+    
+    <arg name="move_time" default="0.0" />
+    
+    <arg name="init_index_img" default="10" />
+    
+    
+    
+
+    <node name="create_training_material_node"
+          pkg="my_randomgazebomanager_pkg"
+          type="create_training_material.py"
+          args="$(arg models_of_interest_list) $(arg models_to_be_list) $(arg number_of_elements) $(arg env_change_settle_time) $(arg show_images) $(arg move_fetch_arm) $(arg move_time) $(arg init_index_img)"
+          output="screen"/>
+</launch>

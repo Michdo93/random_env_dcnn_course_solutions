@@ -9,7 +9,7 @@
     <!-- Recomended Options: 0.35, 0.5, 0.75, 1.0 -->
     <arg name="ALPHA" default="1.0" />
     <arg name="EPOCHS" default="30" />
-    <arg name="BATCH_SIZE" default="32" />
+    <arg name="BATCH_SIZE" default="5" />
     <arg name="PATIENCE" default="5" />
     <arg name="THREADS" default="2" />
     <arg name="training_name" default="unit1_y_10000_model" />

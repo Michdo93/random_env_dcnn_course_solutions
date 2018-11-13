@@ -1,3 +1,6 @@
 my_randomgazebomanager_pkg/dataset_gen/
 my_randomgazebomanager_pkg/dataset_gen_annotations/
 *.pyc
+my_dcnn_training_pkg/dataset_gen_csv/
+my_dcnn_training_pkg/train/
+my_dcnn_training_pkg/validation/

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+    
+    
+    <node name="move_fetch_node"
+          pkg="my_dcnn_training_pkg"
+          type="move_fetch.py"
+          args=""
+          output="screen"/>
+</launch>

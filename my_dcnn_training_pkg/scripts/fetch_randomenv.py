@@ -267,7 +267,7 @@ class FetchDCNN():
         rospy.loginfo("Start Prediction DONE...")
         
     
-    def start_camera_rgb_prediction(self, number_of_tests=1, camera_period = 5.0, wait_reset_period=3.0):
+    def start_camera_rgb_prediction(self, number_of_tests=1, camera_period = 5.0, wait_reset_period=3.0, go_dustbin=False):
         
         for i in range(number_of_tests):
             print ("Number of Image=>" + str(i))
@@ -298,7 +298,10 @@ class FetchDCNN():
             #self.rgb_camera_object.display_latest_image(int(camera_period*1000))
             
             if self._grasp_activated == True:
-                self.start_grasp_sequence(pred_mod)
+                if go_dustbin:
+                    self.start_grasp_sequence_leave_dustbin(pred_mod)
+                else:
+                    self.start_grasp_sequence(pred_mod)
         
         rospy.loginfo("Start Prediction DONE...")
     
@@ -410,6 +413,8 @@ class FetchDCNN():
         
         time.sleep(wait_time)
         
+        return grasp_state == "grasp_success"
+        
     def go_to_safe_arm_pose(self):
         """
         It takes the robot arm to a position that doesnt obstrude in any way the recognition
@@ -417,6 +422,15 @@ class FetchDCNN():
         # Go to Init Safe pose
         print ("Going to Sage Grasp Init Pose...")
         init_joints_config  = [-1.57, -0.9, 0, 0.9, 0.0, 1.57, 0.0]
+        self.move_joints(init_joints_config)
+        
+    def go_to_dustbin_arm_pose(self):
+        """
+        It takes the robot arm to a position where to dump object to dustbin
+        """
+        # Go to Init Safe pose
+        print ("Going to Sage Grasp Init Pose...")
+        init_joints_config  = [-1.57, -0.6, 0, 0.6, 0.0, 1.57, 0.0]
         self.move_joints(init_joints_config)
        
     def start_grasp_sequence(self, predicted_position_XYZ):
@@ -488,14 +502,72 @@ class FetchDCNN():
         # Go to Init Safe pose
         self.go_to_safe_arm_pose()
         
+    def start_grasp_sequence_leave_dustbin(self, predicted_position_XYZ):
+        
+        #Init Pose
+        self.go_to_safe_arm_pose()
+        
+        # Set optimum torso height
+        height = 0.2
+        result = self.fetch_move_client.move_torso(height)
+        
+        height_delta = 0.3
+        position_XYZ = [predicted_position_XYZ[0],
+                        predicted_position_XYZ[1],
+                        predicted_position_XYZ[2] + height_delta ]
+        orientation_XYZW = [-0.707, 0.000, 0.707, 0.001]
+        self.fetch_move_client.move_endeffector(position_XYZ, orientation_XYZW)
+        
+        # Test Gripper
+        self.open_close_gripper(open_or_close="open")
+        self.open_close_gripper(open_or_close="close")
+        self.open_close_gripper(open_or_close="open")
+        
+        # Lower ARM
+        height_delta = 0.19
+        position_XYZ = [predicted_position_XYZ[0],
+                        predicted_position_XYZ[1],
+                        predicted_position_XYZ[2] + height_delta ]
+        orientation_XYZW = [-0.707, 0.000, 0.707, 0.001]
+        self.fetch_move_client.move_endeffector(position_XYZ, orientation_XYZW)
+        
+        # Close Gripper to grasp
+        self.open_close_gripper(open_or_close="close")
+        
+        # Go Up with the object
+        height_delta = 0.3
+        position_XYZ = [predicted_position_XYZ[0],
+                        predicted_position_XYZ[1],
+                        predicted_position_XYZ[2] + height_delta ]
+        orientation_XYZW = [-0.707, 0.000, 0.707, 0.001]
+        self.fetch_move_client.move_endeffector(position_XYZ, orientation_XYZW)
+        
+        
+        # We check if we grapsed the object
+        grasp_success = self.check_if_object_grasped(tcp_xyz=position_XYZ)
+        
+        if grasp_success:
+            # The Graps Succeeeded We place object in DustBin
+            # Move to dustbin Pose
+            self.go_to_dustbin_arm_pose()
+            
+        # Release the object
+        self.open_close_gripper(open_or_close="open")
+        
+        # We reset the Graps Marker
+        self.publish_new_grasp_state(grasp_state="nothing")
+        
+        # Go to Init Safe pose
+        self.go_to_safe_arm_pose()
+        
         
         
 if __name__ == '__main__':
     rospy.init_node('fetch_randomenv_node', anonymous=True, log_level=rospy.INFO)
     
     
-    if len(sys.argv) < 9:
-        rospy.logfatal("usage: fetch_randomenv.py environment_name weight_file_name grasp_activated number_of_tests camera_period image_size ALPHA number_of_elements_to_be_output")
+    if len(sys.argv) < 10:
+        rospy.logfatal("usage: fetch_randomenv.py environment_name weight_file_name grasp_activated number_of_tests camera_period image_size ALPHA number_of_elements_to_be_output go_dustbin")
     else:
         
         rospy.logwarn(str(sys.argv))
@@ -508,6 +580,7 @@ if __name__ == '__main__':
         image_size = int(sys.argv[6])
         ALPHA = float(sys.argv[7])
         number_of_elements_to_be_output = int(sys.argv[8])
+        go_dustbin = bool(sys.argv[9] == "True")
         
         rospy.logwarn("environment_name:"+str(environment_name))
         rospy.logwarn("weight_file_name:"+str(weight_file_name))
@@ -524,5 +597,5 @@ if __name__ == '__main__':
                             grasp_activated,
                             number_of_elements_to_be_output)
                                     
-        agent.start_camera_rgb_prediction(number_of_tests, camera_period)
+        agent.start_camera_rgb_prediction(number_of_tests=number_of_tests, camera_period = camera_period, wait_reset_period=3.0, go_dustbin=go_dustbin)
         #agent.start_camera_rgb_prediction_continuous()

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>  
+
+    <include file="$(find garbagecollector_move_pkg)/launch/run_tf_broadcaster.launch">
+        <arg name="list_of_models_to_pub_tf" value="banana1,garbagecollector" />
+    </include>
+    
+    
+    <include file="$(find garbagecollector_move_pkg)/launch/run_tf_listener.launch">
+        <arg name="model_to_be_followed_name" value="banana1" />
+        <arg name="follower_model_name" value="hokuyo_link" />
+        <arg name="cmd_vel_namespace" value="garbagecollector" />
+        <arg name="distance_to_object" value="0.3" />
+    </include>
+    
+    
+
+    <node pkg="tf" type="static_transform_publisher" name="name_of_node" 
+          args="0 0 0 0 0 0 world odom 20">
+    </node>
+
+    
+    
+</launch>

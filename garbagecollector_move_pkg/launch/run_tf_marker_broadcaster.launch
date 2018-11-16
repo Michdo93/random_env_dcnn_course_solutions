@@ -4,11 +4,10 @@
 
     <arg name="model_name" default="banana1" />
     <arg name="pred_marker_topic" default="/com_prediction/rviz_marker" />
-    <arg name="rate_hz" default="10.0" />
 
     <node   name="garbagecollector_tf_broadcaster_node"
             pkg="garbagecollector_move_pkg"
             type="tf_marker_broadcaster.py"
-            args="$(arg model_name) $(arg pred_marker_topic) $(arg rate_hz)"
+            args="$(arg model_name) $(arg pred_marker_topic)"
             output="screen"/>
 </launch> 

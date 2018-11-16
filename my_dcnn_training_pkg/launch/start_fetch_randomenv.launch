@@ -15,10 +15,14 @@
     
     <arg name="number_of_elements_to_be_output" default="2" />
     
+    <arg name="go_dustbin" default="True" />
+    
+    
+    
     <node name="fetch_randomenv_node"
           pkg="my_dcnn_training_pkg"
           type="fetch_randomenv.py"
-          args="$(arg environment_name) $(arg weight_file_name) $(arg grasp_activated) $(arg number_of_tests) $(arg camera_period) $(arg image_size) $(arg ALPHA) $(arg number_of_elements_to_be_output)"
+          args="$(arg environment_name) $(arg weight_file_name) $(arg grasp_activated) $(arg number_of_tests) $(arg camera_period) $(arg image_size) $(arg ALPHA) $(arg number_of_elements_to_be_output) $(arg go_dustbin)"
           output="screen"/>
           
     

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+    
+    <!-- Model file name that has to be in the bk folder-->
+    <arg name="weight_file_name" default="project-96-1.0-30-32-TIME-1542385769.8909822-2.50474119.h5" />
+    <arg name="image_size" default="96" />
+    <arg name="ALPHA" default="1.0" />
+    <arg name="number_of_elements_to_be_output" default="2" />
+    <arg name="model_to_track_name" default="banana1" />
+    
+    <node name="project_randomenv_node"
+          pkg="my_dcnn_training_pkg"
+          type="project_randomenv.py"
+          args="$(arg weight_file_name) $(arg image_size) $(arg ALPHA) $(arg number_of_elements_to_be_output) $(arg model_to_track_name)"
+          output="screen"/>
+          
+
+    <include file="$(find my_dcnn_training_pkg)/launch/rviz_project.launch"/>
+    
+</launch>

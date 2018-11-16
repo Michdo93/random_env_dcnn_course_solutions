@@ -14,12 +14,4 @@
         <arg name="distance_to_object" value="0.3" />
     </include>
     
-    
-
-    <node pkg="tf" type="static_transform_publisher" name="name_of_node" 
-          args="0 0 0 0 0 0 world odom 20">
-    </node>
-
-    
-    
 </launch>

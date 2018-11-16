@@ -126,11 +126,13 @@ class RobotDCNN():
         spam_real_pose.position.x = reality[0]
         spam_real_pose.position.y = reality[1]
         spam_real_pose.position.z = reality[2]
+        spam_real_pose.orientation.w = 1.0
 
         com_prediction_pose = Pose()
         com_prediction_pose.position.x = pred[0]
         com_prediction_pose.position.y = pred[1]
         com_prediction_pose.position.z = pred[2]
+        com_prediction_pose.orientation.w = 1.0
 
 
         self.spam_real_position.publish_marker(spam_real_pose)

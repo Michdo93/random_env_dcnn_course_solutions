@@ -12,25 +12,18 @@
     -->
     <arg name="models_to_be_list" default="ground_plane,gears1,teapot1,dodecahedron1,toroid1,toroidknot1,rgb_cam,tennis_ball1,Watermelon1,banana1,garbagecollector" />
 
-    <arg name="number_of_elements" default="3" />
+    <arg name="number_of_elements" default="100" />
     
     <!-- Time system waits for the objects to setle after random spawn -->
     <arg name="env_change_settle_time" default="1.0" />
     <!-- Decide if you want to show the images or not. This has an impact in the time you spend waiting the image to be shown -->
-    <arg name="show_images" default="True" />
-    
-    <arg name="move_fetch_arm" default="False" />
-    
-    <arg name="move_time" default="0.0" />
+    <arg name="show_images" default="False" />
     
     <arg name="init_index_img" default="0" />
-    
-    
-    
 
     <node name="create_training_material_node"
           pkg="my_randomgazebomanager_pkg"
-          type="create_training_material.py"
-          args="$(arg models_of_interest_list) $(arg models_to_be_list) $(arg number_of_elements) $(arg env_change_settle_time) $(arg show_images) $(arg move_fetch_arm) $(arg move_time) $(arg init_index_img)"
+          type="create_training_material_project.py"
+          args="$(arg models_of_interest_list) $(arg models_to_be_list) $(arg number_of_elements) $(arg env_change_settle_time) $(arg show_images) $(arg init_index_img)"
           output="screen"/>
 </launch>

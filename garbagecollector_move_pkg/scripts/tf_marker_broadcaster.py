@@ -17,6 +17,9 @@ class TfMarkerBroadcaster(object):
         rospy.Subscriber(self._pred_marker_topic, Marker, self.marker_callback)
 
     def handle_turtle_pose(self,pose_msg):
+        
+        rospy.logdebug("handle_turtle_pose")
+        
         br = tf.TransformBroadcaster()
         
         br.sendTransform((pose_msg.position.x,pose_msg.position.y,pose_msg.position.z),
@@ -24,6 +27,8 @@ class TfMarkerBroadcaster(object):
                          rospy.Time.now(),
                          self.model_name,
                          "/world")
+                         
+        rospy.logdebug("handle_turtle_pose...DONE")
     
     def _check_rvizmarker_ready(self):
         predicted_position_marker = None
@@ -45,18 +50,20 @@ class TfMarkerBroadcaster(object):
     
     def publisher_of_tf(self):
             
+        rospy.logdebug("Starting publisher_of_tf...")
         
         while not rospy.is_shutdown():
+            rospy.logdebug("Loop...")
             pose_now = self.get_pred_pose()
             if not pose_now:
-                print "The Pose is not yet"+str(self.model_name)+" available...Please try again later"
+                rospy.logdebug("The Pose is not yet"+str(self.model_name)+" available...Please try again later")
             else:
-                handle_turtle_pose(pose_now)
+                self.handle_turtle_pose(pose_now)
             self.rate.sleep()
     
 
 if __name__ == '__main__':
-    rospy.init_node('garbagecollector_tf_broadcaster_node', anonymous=True)
+    rospy.init_node('garbagecollector_tf_broadcaster_node', anonymous=True, log_level=rospy.DEBUG)
     
     if len(sys.argv) < 4:
         print("usage: tf_broadcaster.py model_name pred_marker_topic rate_hz")
@@ -68,7 +75,4 @@ if __name__ == '__main__':
         tf_marker_object = TfMarkerBroadcaster( model_name,
                                                 pred_marker_topic,
                                                 rate_hz)
-        try:
-            tf_marker_object.publisher_of_tf()
-        except rospy.ROSInterruptException:
-            pass
+        tf_marker_object.publisher_of_tf()

@@ -2,7 +2,7 @@
 
 <launch> 
 
-    <arg name="model_name" default="turtle1" />
+    <arg name="model_name" default="banana1" />
     <arg name="pred_marker_topic" default="/com_prediction/rviz_marker" />
     <arg name="rate_hz" default="10.0" />
 

@@ -2,8 +2,9 @@
 
 <launch>  
 
-    <include file="$(find garbagecollector_move_pkg)/launch/run_tf_broadcaster.launch">
-        <arg name="list_of_models_to_pub_tf" value="banana1,garbagecollector" />
+    <include file="$(find garbagecollector_move_pkg)/launch/run_tf_marker_broadcaster.launch">
+        <arg name="model_name" value="banana1" />
+        <arg name="pred_marker_topic" value="/com_prediction/rviz_marker" />
     </include>
     
     

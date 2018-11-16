@@ -7,7 +7,7 @@ import geometry_msgs.msg
 from std_srvs.srv import Empty, EmptyRequest
 
 if __name__ == '__main__':
-    rospy.init_node('tf_listener_turtle')
+    rospy.init_node('tf_listener_turtle', anonymous=True, log_level=rospy.WARN)
 
     listener = tf.TransformListener()
 
@@ -21,7 +21,7 @@ if __name__ == '__main__':
         
         turtle_vel = rospy.Publisher(cmd_vel_namespace+'/cmd_vel', geometry_msgs.msg.Twist,queue_size=1)
     
-        rate = rospy.Rate(10.0)
+        rate = rospy.Rate(30.0)
         ctrl_c = False
         
         follower_model_frame = "/"+follower_model_name

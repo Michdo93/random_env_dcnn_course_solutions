@@ -51,7 +51,7 @@ class TfMarkerBroadcaster(object):
     
 
 if __name__ == '__main__':
-    rospy.init_node('garbagecollector_tf_broadcaster_node', anonymous=False, log_level=rospy.DEBUG)
+    rospy.init_node('garbagecollector_tf_broadcaster_node', anonymous=True, log_level=rospy.WARN)
     
     if len(sys.argv) < 4:
         print("usage: tf_broadcaster.py model_name pred_marker_topic")

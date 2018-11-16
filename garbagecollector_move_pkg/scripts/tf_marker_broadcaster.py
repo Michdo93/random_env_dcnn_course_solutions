@@ -23,7 +23,7 @@ class TfMarkerBroadcaster(object):
         br = tf.TransformBroadcaster()
         
         br.sendTransform((pose_msg.position.x,pose_msg.position.y,pose_msg.position.z),
-                         (pose_msg.orientation.x,pose_msg.orientation.y,pose_msg.orientation.z,pose_msg.orientation.w),
+                         (0.0,0.0,0.0,1.0),
                          rospy.Time.now(),
                          self.model_name,
                          "/world")
@@ -63,7 +63,7 @@ class TfMarkerBroadcaster(object):
     
 
 if __name__ == '__main__':
-    rospy.init_node('garbagecollector_tf_broadcaster_node', anonymous=True, log_level=rospy.DEBUG)
+    rospy.init_node('garbagecollector_tf_broadcaster_node', anonymous=False, log_level=rospy.DEBUG)
     
     if len(sys.argv) < 4:
         print("usage: tf_broadcaster.py model_name pred_marker_topic rate_hz")

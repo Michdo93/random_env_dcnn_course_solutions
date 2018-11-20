@@ -8,11 +8,18 @@ import os
 import datetime
 import time
 import numpy
-import cv2
-from camera import CameraClass
+#from camera import CameraClass
+from rgb_camera_python3_v2 import RGBCamera
 from XMLGenerator import XMLGenerator, XMLObjectTags
 from get_model_gazebo_pose import GazeboModel
 from std_srvs.srv import Empty, EmptyRequest
+
+try:
+    sys.path.remove('/opt/ros/kinetic/lib/python2.7/dist-packages')
+except ValueError:
+    ImportError
+#print(sys.path)
+import cv2
 
 def dataset_generator(models_of_interest_list, models_to_be_list, path_to_dataset_gen='./dataset_gen/', number_of_dataset_elements=10, frequency=1, show_images=False, env_change_settle_time=2.0, index_img=0):
 
@@ -35,7 +42,11 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
     os.makedirs(path_to_dataset_gen)
     rospy.logfatal("Created folder=" + str(path_to_dataset_gen))
 
-    camera_obj = CameraClass()
+    #camera_obj = CameraClass()
+    # Init camera RGB object
+    camera_topic = "/dynamic_objects/camera/raw_image"
+    camera_info_topic = "/dynamic_objects/camera/info_image"
+    camera_obj = RGBCamera(camera_topic,camera_info_topic)
 
     # This are the models that we will generate information about.
     gz_model_obj = GazeboModel(models_to_be_list)
@@ -69,8 +80,10 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
 
         # We take picture
         rospy.logerr("Takeing PICTURE")
-        image = camera_obj.getImage()
+        #image = camera_obj.getImage()
+        image = camera_obj.get_latest_image()
         rospy.logerr("Takeing PICTURE...DONE")
+        #cam_info = camera_obj.get_camera_info()
         cam_info = camera_obj.get_camera_info()
 
         if image is None:
@@ -90,7 +103,7 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
         #raw_input("Press After Validate Position in simulation....")
         # We create the XML list tags for each Model of Interest captured before
         listobj = []
-        for model_name, model_3dpose in pose_models_oi_dict.iteritems():
+        for model_name, model_3dpose in pose_models_oi_dict.items():    
 
             x_com = model_3dpose.position.x
             y_com = model_3dpose.position.y

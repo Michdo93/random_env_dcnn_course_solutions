@@ -71,8 +71,10 @@ class GazeboModel(object):
                 s = str(e)
                 rospy.loginfo("Error in get_robot_index = " + s)
 
-        assert found_all_models_names, "Models Missing=="+str(not_found_models_list)
         rospy.loginfo("Final robots_index_dict =  %s ", str(self._robots_index_dict))
+        assert(found_all_models_names), "Models Missing=="+str(not_found_models_list)
+        rospy.loginfo("END of get_robot_index")
+        
 
     def update_robot_index(self, data, robot_name):
         try:
@@ -124,7 +126,7 @@ def listener():
     while not rospy.is_shutdown():
         for robot_name in gazebo_models_list:
             pose_now = gz_model.get_model_pose(robot_name)
-            print "POSE NOW ROBOT =" + robot_name + "==>" + str(pose_now)
+            print ("POSE NOW ROBOT =" + robot_name + "==>" + str(pose_now))
         rate.sleep()
 
 

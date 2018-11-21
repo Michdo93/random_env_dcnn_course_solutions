@@ -3,12 +3,13 @@ import os
 import rospy
 import sys
 from geometry_msgs.msg import Pose
-from dcnn_training_pkg.srv import FetchMove, FetchMoveResponse, FetchMoveRequest
+from my_randomgazebomanager_pkg.srv import FetchMove, FetchMoveResponse, FetchMoveRequest
 import copy
 from rviz_markers import MarkerBasicsArray
 from rviz_markers import MarkerBasics
 import yaml
 import rospkg
+import random
 
 class MoveFetchClient(object):
     
@@ -97,6 +98,35 @@ class MoveFetchClient(object):
         result =  self.fetch_move_service(self.fetch_move_request)
         
         return result
+        
+    def go_to_safe_arm_pose(self):
+        """
+        It takes the robot arm to a position that doesnt obstrude in any way the recognition
+        """
+        # Go to Init Safe pose
+        print ("Going to Sage Grasp Init Pose...")
+        init_joints_config  = [-1.57, -0.9, 0, 0.9, 0.0, 1.57, 0.0]
+        self.move_joints(init_joints_config)
+        
+    def go_to_dustbin_arm_pose(self):
+        """
+        It takes the robot arm to a position where to dump object to dustbin
+        """
+        # Go to Init Safe pose
+        print ("Going to Sage Grasp Init Pose...")
+        init_joints_config  = [-1.57, -0.6, 0, 0.6, 0.0, 1.57, 0.0]
+        self.move_joints(init_joints_config)
+        
+    def move_tcp_to_random_pose(self,x_range,y_range,z_range, orientation_XYZW):
+        """
+        Moves TCP to a random pose inside the range given
+        """
+        x_random = random.uniform(x_range[0], x_range[1])
+        y_random = random.uniform(y_range[0], y_range[1])
+        z_random = random.uniform(z_range[0], z_range[1])
+        position_XYZ = [x_random,y_random,z_random]
+        
+        self.move_endeffector(position_XYZ, orientation_XYZW)
 
 
 def testing_positions():

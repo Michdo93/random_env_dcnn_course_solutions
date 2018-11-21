@@ -8,12 +8,18 @@ import os
 import datetime
 import time
 import numpy
-import cv2
 from camera import CameraClass
 from XMLGenerator import XMLGenerator, XMLObjectTags
 from get_model_gazebo_pose import GazeboModel
 from std_srvs.srv import Empty, EmptyRequest
-from move_fetch_client import MoveFetchClient
+from my_randomgazebomanager_pkg.move_fetch_client import MoveFetchClient
+
+try:
+    sys.path.remove('/opt/ros/kinetic/lib/python2.7/dist-packages')
+except ValueError:
+    ImportError
+#print(sys.path)
+import cv2
 
 def dataset_generator(models_of_interest_list, models_to_be_list, path_to_dataset_gen='./dataset_gen/', number_of_dataset_elements=10, frequency=1, show_images=False, env_change_settle_time=2.0, move_fetch_arm=False, move_time=2.0, index_img=0):
 
@@ -172,6 +178,8 @@ def process_names_str_list(names_trs_list):
 
 if __name__ == "__main__":
 
+    rospy.init_node('create_training_material_node_new', anonymous=True, log_level=rospy.WARN)
+
     if len(sys.argv) < 9:
         print("usage: create_training_material.py models_of_interest_list models_to_be_list number_of_elements env_change_settle_time show_images move_fetch_arm move_time init_index_img")
     else:
@@ -197,7 +205,7 @@ if __name__ == "__main__":
         print (move_time)
         print (init_index_img)
 
-        rospy.init_node('create_training_material_node', anonymous=True, log_level=rospy.WARN)
+
         rospy.logdebug("Program test START")
 
         # get an instance of RosPack with the default search paths

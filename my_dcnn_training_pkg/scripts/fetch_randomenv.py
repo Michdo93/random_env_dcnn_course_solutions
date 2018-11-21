@@ -9,7 +9,7 @@ import os
 import copy
 from geometry_msgs.msg import Pose
 from rviz_markers import MarkerBasics, PickObjectMenu
-from move_fetch_client import MoveFetchClient
+from my_randomgazebomanager_pkg.move_fetch_client import MoveFetchClient
 from sensor_msgs.msg import Image
 from get_model_gazebo_pose import GazeboModel
 from std_srvs.srv import Empty, EmptyRequest
@@ -46,7 +46,7 @@ class FetchDCNN():
         self._grasp_activated = grasp_activated
         if self._grasp_activated == True:
             self.fetch_move_client = MoveFetchClient()
-            self.go_to_safe_arm_pose()
+            self.fetch_move_client.go_to_safe_arm_pose()
         
         # Init camera RGB object
         self.rgb_camera_object = RGBCamera("/dynamic_objects/camera/raw_image")
@@ -415,28 +415,11 @@ class FetchDCNN():
         
         return grasp_state == "grasp_success"
         
-    def go_to_safe_arm_pose(self):
-        """
-        It takes the robot arm to a position that doesnt obstrude in any way the recognition
-        """
-        # Go to Init Safe pose
-        print ("Going to Sage Grasp Init Pose...")
-        init_joints_config  = [-1.57, -0.9, 0, 0.9, 0.0, 1.57, 0.0]
-        self.move_joints(init_joints_config)
-        
-    def go_to_dustbin_arm_pose(self):
-        """
-        It takes the robot arm to a position where to dump object to dustbin
-        """
-        # Go to Init Safe pose
-        print ("Going to Sage Grasp Init Pose...")
-        init_joints_config  = [-1.57, -0.6, 0, 0.6, 0.0, 1.57, 0.0]
-        self.move_joints(init_joints_config)
-       
+    
     def start_grasp_sequence(self, predicted_position_XYZ):
         
         #Init Pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
         # Set optimum torso height
         height = 0.2
@@ -500,12 +483,12 @@ class FetchDCNN():
         self.fetch_move_client.move_endeffector(position_XYZ, orientation_XYZW)
         
         # Go to Init Safe pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
     def start_grasp_sequence_leave_dustbin(self, predicted_position_XYZ):
         
         #Init Pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
         # Set optimum torso height
         height = 0.2
@@ -549,7 +532,7 @@ class FetchDCNN():
         if grasp_success:
             # The Graps Succeeeded We place object in DustBin
             # Move to dustbin Pose
-            self.go_to_dustbin_arm_pose()
+            self.fetch_move_client.go_to_dustbin_arm_pose()
             
         # Release the object
         self.open_close_gripper(open_or_close="open")
@@ -558,7 +541,7 @@ class FetchDCNN():
         self.publish_new_grasp_state(grasp_state="nothing")
         
         # Go to Init Safe pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
         
         

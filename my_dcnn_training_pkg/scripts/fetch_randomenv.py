@@ -8,7 +8,8 @@ import rospkg
 import os
 import copy
 from geometry_msgs.msg import Pose
-from rviz_markers import MarkerBasics, PickObjectMenu
+from my_randomgazebomanager_pkg.rviz_markers import MarkerBasics
+#from my_randomgazebomanager_pkg.rviz_markers import PickObjectMenu
 from my_randomgazebomanager_pkg.move_fetch_client import MoveFetchClient
 from sensor_msgs.msg import Image
 from get_model_gazebo_pose import GazeboModel
@@ -131,7 +132,7 @@ class FetchDCNN():
                                             scale=[0.1, 0.1, 0.1],
                                             mesh_package_path=mesh_package_path)
                                             
-        self.pick_object_menu = PickObjectMenu()
+        #self.pick_object_menu = PickObjectMenu()
 
     
     def publish_markers_new_data(self,pred, reality, reality_table):
@@ -154,7 +155,8 @@ class FetchDCNN():
         self.spam_real_position.publish_marker(spam_real_pose)
         self.com_prediction_marker.publish_marker(com_prediction_pose)
         self.demo_table_position.publish_marker(demo_table_pose)
-        
+    
+    """ 
     def publish_new_grasp_state(self, grasp_state):
         
         if (grasp_state == "grasp_success"):
@@ -166,7 +168,7 @@ class FetchDCNN():
         else:
             print(">>>>nothing....")
             self.pick_object_menu.update_menu(index=0)
-            
+    """        
         
     
     
@@ -409,7 +411,7 @@ class FetchDCNN():
         else:
             grasp_state = "grasp_fail"
 
-        self.publish_new_grasp_state(grasp_state)
+        #self.publish_new_grasp_state(grasp_state)
         
         time.sleep(wait_time)
         
@@ -472,7 +474,7 @@ class FetchDCNN():
         self.open_close_gripper(open_or_close="open")
         
         # We reset the Graps Marker
-        self.publish_new_grasp_state(grasp_state="nothing")
+        #self.publish_new_grasp_state(grasp_state="nothing")
         
         # Up again
         height_delta = 0.3
@@ -538,7 +540,7 @@ class FetchDCNN():
         self.open_close_gripper(open_or_close="open")
         
         # We reset the Graps Marker
-        self.publish_new_grasp_state(grasp_state="nothing")
+        #self.publish_new_grasp_state(grasp_state="nothing")
         
         # Go to Init Safe pose
         self.fetch_move_client.go_to_safe_arm_pose()

@@ -11,7 +11,7 @@
     <arg name="EPOCHS" default="30" />
     <arg name="BATCH_SIZE" default="5" />
     <arg name="PATIENCE" default="5" />
-    <arg name="THREADS" default="2" />
+    <arg name="THREADS" default="1" />
     <arg name="training_name" default="unit1_y_10000_model" />
     <!--<arg name="weight_file_name" default="model-adampaper_2D-224-1.0-30-32-TIME-1540765471.9060042-0.00.h5" />-->
     <arg name="weight_file_name" default="None" />

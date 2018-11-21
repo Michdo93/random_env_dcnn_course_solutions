@@ -12,7 +12,7 @@
     -->
     <arg name="models_to_be_list" default="demo_table1,demo_spam1" />
 
-    <arg name="number_of_elements" default="3" />
+    <arg name="number_of_elements" default="100" />
     
     <!-- Time system waits for the objects to setle after random spawn -->
     <arg name="env_change_settle_time" default="0.5" />

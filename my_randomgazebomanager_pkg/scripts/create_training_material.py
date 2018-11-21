@@ -8,7 +8,8 @@ import os
 import datetime
 import time
 import numpy
-from camera import CameraClass
+#from camera import CameraClass
+from rgb_camera_python3_v2 import RGBCamera
 from XMLGenerator import XMLGenerator, XMLObjectTags
 from get_model_gazebo_pose import GazeboModel
 from std_srvs.srv import Empty, EmptyRequest
@@ -59,7 +60,11 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
     os.makedirs(path_to_dataset_gen)
     rospy.logfatal("Created folder=" + str(path_to_dataset_gen))
 
-    camera_obj = CameraClass()
+    #camera_obj = CameraClass()
+    # Init camera RGB object
+    camera_topic = "/dynamic_objects/camera/raw_image"
+    camera_info_topic = "/dynamic_objects/camera/info_image"
+    camera_obj = RGBCamera(camera_topic,camera_info_topic)
 
     # This are the models that we will generate information about.
     gz_model_obj = GazeboModel(models_to_be_list)
@@ -109,8 +114,10 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
 
         # We take picture
         rospy.logerr("Takeing PICTURE")
-        image = camera_obj.getImage()
+        #image = camera_obj.getImage()
+        image = camera_obj.get_latest_image()
         rospy.logerr("Takeing PICTURE...DONE")
+        #cam_info = camera_obj.get_camera_info()
         cam_info = camera_obj.get_camera_info()
 
         if image is None:
@@ -130,7 +137,7 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
         #raw_input("Press After Validate Position in simulation....")
         # We create the XML list tags for each Model of Interest captured before
         listobj = []
-        for model_name, model_3dpose in pose_models_oi_dict.iteritems():
+        for model_name, model_3dpose in pose_models_oi_dict.items(): 
 
             x_com = model_3dpose.position.x
             y_com = model_3dpose.position.y
@@ -162,10 +169,6 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
             cv2.imshow(filename, image)
             cv2.waitKey(period)
             cv2.destroyAllWindows()
-            
-
-
-
 
 def process_names_str_list(names_trs_list):
     """
@@ -175,10 +178,9 @@ def process_names_str_list(names_trs_list):
     """
     return names_trs_list.split(",")
 
-
 if __name__ == "__main__":
 
-    rospy.init_node('create_training_material_node_new', anonymous=True, log_level=rospy.WARN)
+    rospy.init_node('create_training_material_node_new', anonymous=True, log_level=rospy.INFO)
 
     if len(sys.argv) < 9:
         print("usage: create_training_material.py models_of_interest_list models_to_be_list number_of_elements env_change_settle_time show_images move_fetch_arm move_time init_index_img")
@@ -214,6 +216,7 @@ if __name__ == "__main__":
         path_to_package = rospack.get_path('my_randomgazebomanager_pkg')
         path_to_dataset_gen = os.path.join(path_to_package, "dataset_gen")
 
+        
         dataset_generator(models_of_interest_list=models_of_interest_list,
                           models_to_be_list=models_to_be_list,
                           path_to_dataset_gen=path_to_dataset_gen,
@@ -224,5 +227,7 @@ if __name__ == "__main__":
                           move_fetch_arm = move_fetch_arm,
                           move_time = move_time,
                           index_img= init_index_img)
+        
 
         rospy.logdebug("Program test END")
+    

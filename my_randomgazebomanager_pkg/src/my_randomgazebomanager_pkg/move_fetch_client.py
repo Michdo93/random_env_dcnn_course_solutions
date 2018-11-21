@@ -5,8 +5,8 @@ import sys
 from geometry_msgs.msg import Pose
 from my_randomgazebomanager_pkg.srv import FetchMove, FetchMoveResponse, FetchMoveRequest
 import copy
-from rviz_markers import MarkerBasicsArray
-from rviz_markers import MarkerBasics
+from my_randomgazebomanager_pkg.rviz_markers import MarkerBasicsArray
+from my_randomgazebomanager_pkg.rviz_markers import MarkerBasics
 import yaml
 import rospkg
 import random

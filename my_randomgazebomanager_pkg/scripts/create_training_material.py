@@ -236,8 +236,7 @@ if __name__ == "__main__":
                           env_change_settle_time=env_change_settle_time,
                           move_fetch_arm = move_fetch_arm,
                           move_time = move_time,
-                          index_img= init_index_img,
-                          path_to_dataset_gen = path_to_dataset_gen)
+                          index_img= init_index_img)
         
 
         rospy.logdebug("Program test END")

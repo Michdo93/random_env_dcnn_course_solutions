@@ -204,8 +204,8 @@ def main():
     rospy.init_node('generate_database_node', anonymous=True, log_level=rospy.WARN)
     rospy.logwarn("Train Model...START")
     
-    if len(sys.argv) < 12:
-        rospy.logfatal("usage: train_model.py image_size ALPHA EPOCHS BATCH_SIZE PATIENCE THREADS training_name weight_file_name number_of_elements_to_be_output initial_learning_rate min_learning_rate")
+    if len(sys.argv) < 13:
+        rospy.logfatal("usage: train_model.py image_size ALPHA EPOCHS BATCH_SIZE PATIENCE THREADS training_name weight_file_name number_of_elements_to_be_output initial_learning_rate min_learning_rate path_to_database_training_package")
     else:
         image_size = int(sys.argv[1])
         ALPHA = float(sys.argv[2])
@@ -218,6 +218,7 @@ def main():
         number_of_elements_to_be_output = int(sys.argv[9])
         initial_learning_rate = float(sys.argv[10])
         min_learning_rate = float(sys.argv[11])
+        path_to_database_training_package = sys.argv[12]
         
         rospy.logwarn("image_size to training:"+str(image_size))
         rospy.logwarn("ALPHA to training:"+str(ALPHA))
@@ -230,19 +231,25 @@ def main():
         rospy.logwarn("number_of_elements_to_be_output to training:"+str(number_of_elements_to_be_output))
         rospy.logwarn("initial_learning_rate to training:"+str(initial_learning_rate))
         rospy.logwarn("min_learning_rate to training:"+str(min_learning_rate))
+        rospy.logwarn("path_to_database_training_package to training:"+str(path_to_database_training_package))
+        
         
         rospy.logwarn("Retrieving Paths...")
     
-        rospack = rospkg.RosPack()
-        # get the file path for dcnn_training_pkg
-        path_to_dcnn_training_package = rospack.get_path('my_dcnn_training_pkg')
+        if path_to_database_training_package == "None":
+            rospack = rospkg.RosPack()
+            # get the file path for dcnn_training_pkg
+            path_to_database_training_package = rospack.get_path('my_dcnn_training_pkg')
+            rospy.logwarn("Training Databse Path NOt Found, setting default:"+str(path_to_database_training_package))
+        else:
+            rospy.logwarn("Training Databse FOUND, setting default:"+str(path_to_database_training_package))
     
-        csv_folder_path = os.path.join(path_to_dcnn_training_package, "dataset_gen_csv")
+        csv_folder_path = os.path.join(path_to_database_training_package, "dataset_gen_csv")
         train_csv_output_file = os.path.join(csv_folder_path, "train.csv")
         validation_csv_output_file = os.path.join(csv_folder_path, "validation.csv")
         
-        models_weight_checkpoints_folder = os.path.join(path_to_dcnn_training_package, "model_weight_checkpoints_gen")
-        logs_folder = os.path.join(path_to_dcnn_training_package, "logs_gen")
+        models_weight_checkpoints_folder = os.path.join(path_to_database_training_package, "model_weight_checkpoints_gen")
+        logs_folder = os.path.join(path_to_database_training_package, "logs_gen")
         
         # We clean up the training folders
         if os.path.exists(models_weight_checkpoints_folder):

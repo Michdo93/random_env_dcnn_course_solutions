@@ -39,24 +39,19 @@ rospy.logdebug("Loaded Modules...")
 
 
 
-def generate_database_now(path_to_source_training_package, image_size):
+def generate_database_now(path_to_source_training_package, image_size, path_to_database_training_package):
     
     rospy.loginfo("Start main...")
     
     ######### START OF Directories Setup
 
-    rospack = rospkg.RosPack()
-    # get the file path for dcnn_training_pkg
-    path_to_dcnn_training_package = rospack.get_path('my_dcnn_training_pkg')
-    
-    
     dataset_images_folder = os.path.join(path_to_source_training_package, "dataset_gen/images")
     dataset_annotations_folder = os.path.join(path_to_source_training_package, "dataset_gen_annotations")
     
-    train_images_folder = os.path.join(path_to_dcnn_training_package, "train")
-    validation_images_folder = os.path.join(path_to_dcnn_training_package, "validation")
+    train_images_folder = os.path.join(path_to_database_training_package, "train")
+    validation_images_folder = os.path.join(path_to_database_training_package, "validation")
     
-    csv_folder_path = os.path.join(path_to_dcnn_training_package, "dataset_gen_csv")
+    csv_folder_path = os.path.join(path_to_database_training_package, "dataset_gen_csv")
     train_csv_output_file = os.path.join(csv_folder_path, "train.csv")
     validation_csv_output_file = os.path.join(csv_folder_path, "validation.csv")
 
@@ -186,15 +181,28 @@ def main():
     rospy.init_node('generate_database_node', anonymous=True, log_level=rospy.INFO)
     rospy.logwarn("Generate Database...START")
     
-    if len(sys.argv) < 3:
-        rospy.logfatal("usage: generate_dataset.py path_to_source_training_package image_size")
+    if len(sys.argv) < 4:
+        rospy.logfatal("usage: generate_dataset.py path_to_source_training_package image_size path_to_database_training_package")
     else:
         path_to_source_training_package = sys.argv[1]
         image_size = int(sys.argv[2])
+        path_to_database_training_package = sys.argv[3]
+        
+        if path_to_database_training_package == "None":
+            rospack = rospkg.RosPack()
+            # get the file path for dcnn_training_pkg
+            path_to_database_training_package = rospack.get_path('my_dcnn_training_pkg')
+            rospy.logwarn("NOT Found path_to_database_training_package, getting default:"+str(path_to_database_training_package))
+        else:
+            rospy.logwarn("Found path_to_database_training_package:"+str(path_to_database_training_package))
+        
         rospy.logwarn("Path to Training Original Material:"+str(path_to_source_training_package))
         rospy.logwarn("image_size to generate database:"+str(image_size))
+        rospy.logwarn("image_size to generate database:"+str(path_to_database_training_package))
         
-        generate_database_now(path_to_source_training_package, image_size)
+        generate_database_now(  path_to_source_training_package,
+                                image_size,
+                                path_to_database_training_package)
         
         rospy.logwarn("Generate Database...END")
 

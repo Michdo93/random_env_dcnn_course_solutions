@@ -2,14 +2,18 @@
 <launch>
   
   
-    <arg name="path_to_source_training_package" default="/home/user/catkin_ws/src/domain_randomization_1object_y_fetchrange_staticenv" />
+    <!--
+    <arg name="path_to_source_training_package" default="/home/user/ai_ws/src/random_env_dcnn_course_solutions/my_randomgazebomanager_pkg" />
+    -->
+    <arg name="path_to_source_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
+    
     <!-- Recomended Options: 96, 128, 160, 192, 224 .
     Bigger means more resolution, but longer training periods.
     Please Rememebr that this number has to be the same in the training and evaluation.-->
     <arg name="image_size" default="96" />
-  
+  <arg name="path_to_database_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
   
   <node pkg="my_dcnn_training_pkg" type="generate_dataset.py" name="generate_database_node"
         output="screen"
-        args="$(arg path_to_source_training_package) $(arg image_size)"/>
+        args="$(arg path_to_source_training_package) $(arg image_size) $(arg path_to_database_training_package)"/>
 </launch>

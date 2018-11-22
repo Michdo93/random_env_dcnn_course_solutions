@@ -30,6 +30,7 @@ git checkout 1.12.8
 ### CHANGE https://stackoverflow.com/questions/49221565/unable-to-use-cv-bridge-with-ros-kinetic-and-python3
 ### src/vision_opencv/cv_bridge/CMakeLists.txt
 ### find_package(Boost REQUIRED python3)-->to-->find_package(Boost REQUIRED python-py35)
+sed -i -- 's/Boost REQUIRED python3/Boost REQUIRED python-py35/g' ./cv_bridge/CMakeLists.txt
 
 cd ../../
 catkin_make

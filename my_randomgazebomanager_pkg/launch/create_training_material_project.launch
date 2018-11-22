@@ -20,10 +20,15 @@
     <arg name="show_images" default="False" />
     
     <arg name="init_index_img" default="0" />
-
+    
+    
+    <arg name="path_to_dataset_gen" default="/home/user/dataset_ws/randomenv_course_project" />
+    <!--
+    <arg name="path_to_dataset_gen" default="None" />
+    -->
     <node name="create_training_material_node"
           pkg="my_randomgazebomanager_pkg"
           type="create_training_material_project.py"
-          args="$(arg models_of_interest_list) $(arg models_to_be_list) $(arg number_of_elements) $(arg env_change_settle_time) $(arg show_images) $(arg init_index_img)"
+          args="$(arg models_of_interest_list) $(arg models_to_be_list) $(arg number_of_elements) $(arg env_change_settle_time) $(arg show_images) $(arg init_index_img) $(arg path_to_dataset_gen)"
           output="screen"/>
 </launch>

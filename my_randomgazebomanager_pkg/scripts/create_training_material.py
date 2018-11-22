@@ -182,8 +182,8 @@ if __name__ == "__main__":
 
     rospy.init_node('create_training_material_node_new', anonymous=True, log_level=rospy.INFO)
 
-    if len(sys.argv) < 9:
-        print("usage: create_training_material.py models_of_interest_list models_to_be_list number_of_elements env_change_settle_time show_images move_fetch_arm move_time init_index_img")
+    if len(sys.argv) < 10:
+        print("usage: create_training_material.py models_of_interest_list models_to_be_list number_of_elements env_change_settle_time show_images move_fetch_arm move_time init_index_img path_to_dataset_gen")
     else:
         models_of_interest_list = process_names_str_list(sys.argv[1])
         models_to_be_list = process_names_str_list(sys.argv[2])
@@ -193,6 +193,8 @@ if __name__ == "__main__":
         move_fetch_arm = bool(sys.argv[6] == "True")
         move_time = float(sys.argv[7])
         init_index_img = int(sys.argv[8])
+        path_to_dataset_gen = int(sys.argv[9])
+        
         
         
         # Models that we want to generate traiing data of
@@ -206,6 +208,7 @@ if __name__ == "__main__":
         print (move_fetch_arm)
         print (move_time)
         print (init_index_img)
+        print (path_to_dataset_gen)
 
 
         rospy.logdebug("Program test START")
@@ -213,8 +216,15 @@ if __name__ == "__main__":
         # get an instance of RosPack with the default search paths
         rospack = rospkg.RosPack()
         # get the file path for rospy_tutorials
-        path_to_package = rospack.get_path('my_randomgazebomanager_pkg')
+        if path_to_dataset_gen == "None":
+            path_to_dataset_gen = rospack.get_path('my_randomgazebomanager_pkg')
+            rospy.logwarn("NO path to dataset gen, setting current package:"+str(path_to_dataset_gen))
+        else:
+            rospy.logwarn("Found path to dataset gen:"+str(path_to_dataset_gen))
+        
         path_to_dataset_gen = os.path.join(path_to_package, "dataset_gen")
+        
+        
 
         
         dataset_generator(models_of_interest_list=models_of_interest_list,
@@ -226,7 +236,8 @@ if __name__ == "__main__":
                           env_change_settle_time=env_change_settle_time,
                           move_fetch_arm = move_fetch_arm,
                           move_time = move_time,
-                          index_img= init_index_img)
+                          index_img= init_index_img,
+                          path_to_dataset_gen = path_to_dataset_gen)
         
 
         rospy.logdebug("Program test END")

@@ -8,14 +8,21 @@ import os
 import datetime
 import time
 import numpy
-import cv2
-from camera import CameraClass
+#from camera import CameraClass
+from rgb_camera_python3_v2 import RGBCamera
 from XMLGenerator import XMLGenerator, XMLObjectTags
 from get_model_gazebo_pose import GazeboModel
 from std_srvs.srv import Empty, EmptyRequest
-from move_fetch_client import MoveFetchClient
+from my_randomgazebomanager_pkg.move_fetch_client import MoveFetchClient
 
-def dataset_generator(models_of_interest_list, models_to_be_list, path_to_dataset_gen='./dataset_gen/', number_of_dataset_elements=10, frequency=1, show_images=False, env_change_settle_time=2.0, move_fetch_arm=False, move_time=2.0, index_img=0):
+try:
+    sys.path.remove('/opt/ros/kinetic/lib/python2.7/dist-packages')
+except ValueError:
+    ImportError
+#print(sys.path)
+import cv2
+
+def dataset_generator(models_of_interest_list, models_to_be_list, full_path_to_dataset_gen='./dataset_gen/', number_of_dataset_elements=10, frequency=1, show_images=False, env_change_settle_time=2.0, move_fetch_arm=False, move_time=2.0, index_img=0):
 
     # We first wait for the service for RandomEnvironment change to be ready
     rospy.loginfo("Waiting for service /dynamic_world_service to be ready...")
@@ -47,26 +54,30 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
     period = (1 / frequency) * 1000
 
     # We first check if the path given exists, if not its generated the directory
-    if os.path.exists(path_to_dataset_gen):
-        shutil.rmtree(path_to_dataset_gen)
+    if os.path.exists(full_path_to_dataset_gen):
+        shutil.rmtree(full_path_to_dataset_gen)
 
-    os.makedirs(path_to_dataset_gen)
-    rospy.logfatal("Created folder=" + str(path_to_dataset_gen))
+    os.makedirs(full_path_to_dataset_gen)
+    rospy.logfatal("Created folder=" + str(full_path_to_dataset_gen))
 
-    camera_obj = CameraClass()
+    #camera_obj = CameraClass()
+    # Init camera RGB object
+    camera_topic = "/dynamic_objects/camera/raw_image"
+    camera_info_topic = "/dynamic_objects/camera/info_image"
+    camera_obj = RGBCamera(camera_topic,camera_info_topic)
 
     # This are the models that we will generate information about.
     gz_model_obj = GazeboModel(models_to_be_list)
 
     # XML generator :
-    xml_generator_obj = XMLGenerator(path_out=path_to_dataset_gen)
+    xml_generator_obj = XMLGenerator(path_out=full_path_to_dataset_gen)
 
     # index to name the pictures :
     now = datetime.datetime.now()
     str_date = now.strftime("%Y_%m_%d_%H_%M_")
 
     # create the images folder :
-    path_img_dir = os.path.join(path_to_dataset_gen, 'images/')
+    path_img_dir = os.path.join(full_path_to_dataset_gen, 'images/')
 
     if not os.path.exists(path_img_dir):
         os.makedirs(path_img_dir)
@@ -103,8 +114,10 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
 
         # We take picture
         rospy.logerr("Takeing PICTURE")
-        image = camera_obj.getImage()
+        #image = camera_obj.getImage()
+        image = camera_obj.get_latest_image()
         rospy.logerr("Takeing PICTURE...DONE")
+        #cam_info = camera_obj.get_camera_info()
         cam_info = camera_obj.get_camera_info()
 
         if image is None:
@@ -124,7 +137,7 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
         #raw_input("Press After Validate Position in simulation....")
         # We create the XML list tags for each Model of Interest captured before
         listobj = []
-        for model_name, model_3dpose in pose_models_oi_dict.iteritems():
+        for model_name, model_3dpose in pose_models_oi_dict.items(): 
 
             x_com = model_3dpose.position.x
             y_com = model_3dpose.position.y
@@ -156,10 +169,6 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
             cv2.imshow(filename, image)
             cv2.waitKey(period)
             cv2.destroyAllWindows()
-            
-
-
-
 
 def process_names_str_list(names_trs_list):
     """
@@ -169,11 +178,12 @@ def process_names_str_list(names_trs_list):
     """
     return names_trs_list.split(",")
 
-
 if __name__ == "__main__":
 
-    if len(sys.argv) < 9:
-        print("usage: create_training_material.py models_of_interest_list models_to_be_list number_of_elements env_change_settle_time show_images move_fetch_arm move_time init_index_img")
+    rospy.init_node('create_training_material_node_new', anonymous=True, log_level=rospy.INFO)
+
+    if len(sys.argv) < 10:
+        print("usage: create_training_material.py models_of_interest_list models_to_be_list number_of_elements env_change_settle_time show_images move_fetch_arm move_time init_index_img path_to_dataset_gen")
     else:
         models_of_interest_list = process_names_str_list(sys.argv[1])
         models_to_be_list = process_names_str_list(sys.argv[2])
@@ -183,6 +193,8 @@ if __name__ == "__main__":
         move_fetch_arm = bool(sys.argv[6] == "True")
         move_time = float(sys.argv[7])
         init_index_img = int(sys.argv[8])
+        path_to_dataset_gen = sys.argv[9]
+        
         
         
         # Models that we want to generate traiing data of
@@ -196,19 +208,28 @@ if __name__ == "__main__":
         print (move_fetch_arm)
         print (move_time)
         print (init_index_img)
+        print (path_to_dataset_gen)
 
-        rospy.init_node('create_training_material_node', anonymous=True, log_level=rospy.WARN)
+
         rospy.logdebug("Program test START")
 
         # get an instance of RosPack with the default search paths
         rospack = rospkg.RosPack()
         # get the file path for rospy_tutorials
-        path_to_package = rospack.get_path('my_randomgazebomanager_pkg')
-        path_to_dataset_gen = os.path.join(path_to_package, "dataset_gen")
+        if path_to_dataset_gen == "None":
+            path_to_dataset_gen = rospack.get_path('my_randomgazebomanager_pkg')
+            rospy.logwarn("NO path to dataset gen, setting current package:"+str(path_to_dataset_gen))
+        else:
+            rospy.logwarn("Found path to dataset gen:"+str(path_to_dataset_gen))
+        
+        full_path_to_dataset_gen = os.path.join(path_to_dataset_gen, "dataset_gen")
+        
+        
 
+        
         dataset_generator(models_of_interest_list=models_of_interest_list,
                           models_to_be_list=models_to_be_list,
-                          path_to_dataset_gen=path_to_dataset_gen,
+                          full_path_to_dataset_gen=full_path_to_dataset_gen,
                           number_of_dataset_elements=number_of_elements,
                           frequency=1,
                           show_images=show_images,
@@ -216,5 +237,7 @@ if __name__ == "__main__":
                           move_fetch_arm = move_fetch_arm,
                           move_time = move_time,
                           index_img= init_index_img)
+        
 
         rospy.logdebug("Program test END")
+    

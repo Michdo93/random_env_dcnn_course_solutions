@@ -55,8 +55,9 @@ class XMLGenerator:
         base_file_name = "base_annotation.xml"
 
         path_to_scripts = os.path.join(path_to_package, "scripts")
-        path_to_XMLdir = os.path.join(path_to_scripts, XML_dir)
-        path_to_base_annotation = os.path.join(path_to_XMLdir, base_file_name)
+        #path_to_XMLdir = os.path.join(path_to_scripts, XML_dir)
+        #path_to_base_annotation = os.path.join(path_to_XMLdir, base_file_name)
+        path_to_base_annotation = os.path.join(path_to_scripts, base_file_name)
         self.et_base = ET.parse(path_to_base_annotation)
 
         self.path_out = path_out+'_annotations/'

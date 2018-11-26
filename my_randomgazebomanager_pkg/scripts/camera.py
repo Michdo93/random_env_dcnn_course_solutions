@@ -32,7 +32,9 @@ class CameraClass:
             try:
                 self.camerainfo = rospy.wait_for_message(self.camera_info_topic, CameraInfo, timeout=5.0)
                 rospy.logdebug("Current "+self.camera_info_topic+" READY=>")
-            except:
+            except Exception as e:
+                s = str(e)
+                rospy.logerr("Error in _check_camera_info_ready = " + s)
                 rospy.logerr(self.camera_info_topic+" not ready yet, retrying")
 
     def _check_camera_img_ready(self):
@@ -44,7 +46,7 @@ class CameraClass:
                 rospy.logdebug("Current " + self.camera_img_topic + " READY=>")
             except Exception as e:
                 s = str(e)
-                rospy.loginfo("Error, The _robots_models_dict is not ready = " + s)
+                rospy.logerr("Error, _check_camera_img_ready is not ready = " + s)
                 rospy.logerr(self.camera_img_topic + " not ready yet, retrying")
                 
 

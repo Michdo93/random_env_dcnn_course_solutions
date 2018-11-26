@@ -8,8 +8,9 @@ import rospkg
 import os
 import copy
 from geometry_msgs.msg import Pose
-from rviz_markers import MarkerBasics, PickObjectMenu
-from move_fetch_client import MoveFetchClient
+from my_randomgazebomanager_pkg.rviz_markers import MarkerBasics
+#from my_randomgazebomanager_pkg.rviz_markers import PickObjectMenu
+from my_randomgazebomanager_pkg.move_fetch_client import MoveFetchClient
 from sensor_msgs.msg import Image
 from get_model_gazebo_pose import GazeboModel
 from std_srvs.srv import Empty, EmptyRequest
@@ -46,7 +47,7 @@ class FetchDCNN():
         self._grasp_activated = grasp_activated
         if self._grasp_activated == True:
             self.fetch_move_client = MoveFetchClient()
-            self.go_to_safe_arm_pose()
+            self.fetch_move_client.go_to_safe_arm_pose()
         
         # Init camera RGB object
         self.rgb_camera_object = RGBCamera("/dynamic_objects/camera/raw_image")
@@ -131,7 +132,7 @@ class FetchDCNN():
                                             scale=[0.1, 0.1, 0.1],
                                             mesh_package_path=mesh_package_path)
                                             
-        self.pick_object_menu = PickObjectMenu()
+        #self.pick_object_menu = PickObjectMenu()
 
     
     def publish_markers_new_data(self,pred, reality, reality_table):
@@ -154,7 +155,8 @@ class FetchDCNN():
         self.spam_real_position.publish_marker(spam_real_pose)
         self.com_prediction_marker.publish_marker(com_prediction_pose)
         self.demo_table_position.publish_marker(demo_table_pose)
-        
+    
+    """ 
     def publish_new_grasp_state(self, grasp_state):
         
         if (grasp_state == "grasp_success"):
@@ -166,7 +168,7 @@ class FetchDCNN():
         else:
             print(">>>>nothing....")
             self.pick_object_menu.update_menu(index=0)
-            
+    """        
         
     
     
@@ -409,34 +411,17 @@ class FetchDCNN():
         else:
             grasp_state = "grasp_fail"
 
-        self.publish_new_grasp_state(grasp_state)
+        #self.publish_new_grasp_state(grasp_state)
         
         time.sleep(wait_time)
         
         return grasp_state == "grasp_success"
         
-    def go_to_safe_arm_pose(self):
-        """
-        It takes the robot arm to a position that doesnt obstrude in any way the recognition
-        """
-        # Go to Init Safe pose
-        print ("Going to Sage Grasp Init Pose...")
-        init_joints_config  = [-1.57, -0.9, 0, 0.9, 0.0, 1.57, 0.0]
-        self.move_joints(init_joints_config)
-        
-    def go_to_dustbin_arm_pose(self):
-        """
-        It takes the robot arm to a position where to dump object to dustbin
-        """
-        # Go to Init Safe pose
-        print ("Going to Sage Grasp Init Pose...")
-        init_joints_config  = [-1.57, -0.6, 0, 0.6, 0.0, 1.57, 0.0]
-        self.move_joints(init_joints_config)
-       
+    
     def start_grasp_sequence(self, predicted_position_XYZ):
         
         #Init Pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
         # Set optimum torso height
         height = 0.2
@@ -489,7 +474,7 @@ class FetchDCNN():
         self.open_close_gripper(open_or_close="open")
         
         # We reset the Graps Marker
-        self.publish_new_grasp_state(grasp_state="nothing")
+        #self.publish_new_grasp_state(grasp_state="nothing")
         
         # Up again
         height_delta = 0.3
@@ -500,12 +485,12 @@ class FetchDCNN():
         self.fetch_move_client.move_endeffector(position_XYZ, orientation_XYZW)
         
         # Go to Init Safe pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
     def start_grasp_sequence_leave_dustbin(self, predicted_position_XYZ):
         
         #Init Pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
         # Set optimum torso height
         height = 0.2
@@ -549,16 +534,16 @@ class FetchDCNN():
         if grasp_success:
             # The Graps Succeeeded We place object in DustBin
             # Move to dustbin Pose
-            self.go_to_dustbin_arm_pose()
+            self.fetch_move_client.go_to_dustbin_arm_pose()
             
         # Release the object
         self.open_close_gripper(open_or_close="open")
         
         # We reset the Graps Marker
-        self.publish_new_grasp_state(grasp_state="nothing")
+        #self.publish_new_grasp_state(grasp_state="nothing")
         
         # Go to Init Safe pose
-        self.go_to_safe_arm_pose()
+        self.fetch_move_client.go_to_safe_arm_pose()
         
         
         

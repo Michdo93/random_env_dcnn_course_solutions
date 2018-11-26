@@ -8,7 +8,7 @@ import rospkg
 import os
 import copy
 from geometry_msgs.msg import Pose
-from rviz_markers import MarkerBasics
+from my_randomgazebomanager_pkg.rviz_markers import MarkerBasics
 from sensor_msgs.msg import Image
 from get_model_gazebo_pose import GazeboModel
 from std_srvs.srv import Empty, EmptyRequest

@@ -3,15 +3,18 @@
   
   
     <!--
-    <arg name="path_to_source_training_package" default="/home/user/ai_ws/src/random_env_dcnn_course_solutions/my_randomgazebomanager_pkg" />
-    -->
     <arg name="path_to_source_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
+    -->
+    <arg name="path_to_source_training_package" default="None" />
     
     <!-- Recomended Options: 96, 128, 160, 192, 224 .
     Bigger means more resolution, but longer training periods.
     Please Rememebr that this number has to be the same in the training and evaluation.-->
     <arg name="image_size" default="96" />
-  <arg name="path_to_database_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
+    <!--
+    <arg name="path_to_database_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
+    -->
+    <arg name="path_to_database_training_package" default="None" />
   
   <node pkg="my_dcnn_training_pkg" type="generate_dataset.py" name="generate_database_node"
         output="screen"

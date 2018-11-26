@@ -17,8 +17,10 @@
     <arg name="move_fetch_arm" default="False" />
     <arg name="move_time" default="0.0" />
     <arg name="init_index_img" default="0" />
+    <!--
     <arg name="path_to_dataset_gen" default="/home/user/datasets_ws/randomenv_course_project" />
-    <!--<arg name="path_to_dataset_gen" default="None" />-->
+    -->
+    <arg name="path_to_dataset_gen" default="None" />
     <node name="create_training_material_node"
           pkg="my_randomgazebomanager_pkg"
           type="create_training_material.py"

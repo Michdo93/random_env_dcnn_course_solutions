@@ -17,6 +17,8 @@
     
     <arg name="go_dustbin" default="True" />
     
+    
+    
     <node name="fetch_randomenv_node"
           pkg="my_dcnn_training_pkg"
           type="fetch_randomenv.py"

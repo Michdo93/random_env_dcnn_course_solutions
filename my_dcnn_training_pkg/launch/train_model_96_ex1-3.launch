@@ -18,15 +18,14 @@
     <arg name="number_of_elements_to_be_output" default="2" />
     <arg name="initial_learning_rate" default="0.0001" />
     <arg name="min_learning_rate" default="0.00000001" />
-  
-
+    
     <!--
     <arg name="path_to_database_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
     -->
     <arg name="path_to_database_training_package" default="None" />
-  
 
   <node pkg="my_dcnn_training_pkg" type="train_model.py" name="train_model_node"
         output="screen"
         args="$(arg image_size) $(arg ALPHA) $(arg EPOCHS) $(arg BATCH_SIZE) $(arg PATIENCE) $(arg THREADS) $(arg training_name) $(arg weight_file_name) $(arg number_of_elements_to_be_output) $(arg initial_learning_rate) $(arg min_learning_rate) $(arg path_to_database_training_package)"/>
 </launch>
+

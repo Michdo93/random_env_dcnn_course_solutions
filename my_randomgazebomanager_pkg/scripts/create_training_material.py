@@ -8,7 +8,6 @@ import os
 import datetime
 import time
 import numpy
-#from camera import CameraClass
 from rgb_camera_python3_v2 import RGBCamera
 from XMLGenerator import XMLGenerator, XMLObjectTags
 from get_model_gazebo_pose import GazeboModel
@@ -60,7 +59,7 @@ def dataset_generator(models_of_interest_list, models_to_be_list, full_path_to_d
     os.makedirs(full_path_to_dataset_gen)
     rospy.logfatal("Created folder=" + str(full_path_to_dataset_gen))
 
-    #camera_obj = CameraClass()
+    
     # Init camera RGB object
     camera_topic = "/dynamic_objects/camera/raw_image"
     camera_info_topic = "/dynamic_objects/camera/info_image"
@@ -85,14 +84,7 @@ def dataset_generator(models_of_interest_list, models_to_be_list, full_path_to_d
 
     # We generate as many dataset elements as it was indicated.
     for i in range(number_of_dataset_elements):
-        # We move Fetch Arm to safe pose
-        """
-        if move_fetch_arm:
-            rospy.logwarn("Moving to Safe Pose Joints")
-            move_fetch_client_object.go_to_safe_arm_pose()
-            rospy.logwarn("Moving to Safe Pose Joints END")
-        """
-        
+
         # We Randomise Environment
         dynamic_world_service_call(change_env_request)
         rospy.logwarn("Waiting for new env to settle...")

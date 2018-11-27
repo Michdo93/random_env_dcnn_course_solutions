@@ -50,7 +50,7 @@ def dataset_generator(models_of_interest_list, models_to_be_list, full_path_to_d
         
 
     # Period show the images in miliseconds
-    period = (1 / frequency) * 1000
+    period = int((1 / frequency) * 1000)
 
     # We first check if the path given exists, if not its generated the directory
     if os.path.exists(full_path_to_dataset_gen):

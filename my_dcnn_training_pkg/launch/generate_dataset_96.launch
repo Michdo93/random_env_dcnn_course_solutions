@@ -2,10 +2,7 @@
 <launch>
   
   
-    <!--
-    <arg name="path_to_source_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
-    -->
-    <arg name="path_to_source_training_package" default="None" />
+    <arg name="path_to_source_training_package" default="/home/user/catkin_ws/src/my_randomgazebomanager_pkg" />
     
     
     <!-- Recomended Options: 96, 128, 160, 192, 224 .

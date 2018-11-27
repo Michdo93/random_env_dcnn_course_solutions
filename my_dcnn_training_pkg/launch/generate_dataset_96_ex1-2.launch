@@ -2,15 +2,14 @@
 <launch>
   
   
-    <!--
-    <arg name="path_to_source_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
-    -->
-    <arg name="path_to_source_training_package" default="None" />
+    <arg name="path_to_source_training_package" default="/home/user/catkin_ws/src/domain_randomization_1object_y_fetchrange_staticenv" />
+    
     
     <!-- Recomended Options: 96, 128, 160, 192, 224 .
     Bigger means more resolution, but longer training periods.
     Please Rememebr that this number has to be the same in the training and evaluation.-->
     <arg name="image_size" default="96" />
+  
     <!--
     <arg name="path_to_database_training_package" default="/home/user/datasets_ws/randomenv_course_unit1" />
     -->

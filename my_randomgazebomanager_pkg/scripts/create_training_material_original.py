@@ -91,14 +91,14 @@ def dataset_generator(models_of_interest_list, models_to_be_list, path_to_datase
         # We Randomise Environment
         dynamic_world_service_call(change_env_request)
         rospy.logwarn("Waiting for new env to settle...")
-        time.sleep(env_change_settle_time)
+        rospy.sleep(env_change_settle_time)
         rospy.logwarn("Waiting for new env to settle")
 
         # We move Fetch Arm to random pose
         if move_fetch_arm:
             rospy.logwarn("Moving to Random Pose TCP")
             move_fetch_client_object.move_tcp_to_random_pose(x_range,y_range,z_range,orientation_XYZW)
-            time.sleep(move_time)
+            rospy.sleep(move_time)
             rospy.logwarn("Moving to Random Pose TCP DONE")
         else:
             move_time = 0.0

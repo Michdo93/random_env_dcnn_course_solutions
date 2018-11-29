@@ -276,7 +276,7 @@ class FetchDCNN():
             
             self.dynamic_world_service_call(self.change_env_request)
             print ("Waiting for Reset Env to settle=>")
-            time.sleep(wait_reset_period)
+            rospy.sleep(wait_reset_period)
             print ("Waiting for Reset Env to settle...DONE")
             
             cv2_img = self.rgb_camera_object.get_latest_image()
@@ -316,7 +316,7 @@ class FetchDCNN():
         self.dynamic_world_service_call(self.change_env_request)
         print ("Waiting for Reset Env to settle=>")
         wait_reset_period = 3.0
-        time.sleep(wait_reset_period)
+        rospy.sleep(wait_reset_period)
         print ("Waiting for Reset Env to settle...DONE")
         
         rate = rospy.Rate(image_freq)
@@ -413,7 +413,7 @@ class FetchDCNN():
 
         #self.publish_new_grasp_state(grasp_state)
         
-        time.sleep(wait_time)
+        rospy.sleep(wait_time)
         
         return grasp_state == "grasp_success"
         

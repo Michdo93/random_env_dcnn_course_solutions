@@ -189,13 +189,13 @@ class RobotDCNN():
         print ("Waiting for Reset World to settle=>")
         self.reset_sim_service_call(self.reset_sim_request)
         wait_reset_period = 3.0
-        time.sleep(wait_reset_period)
+        rospy.sleep(wait_reset_period)
         print ("Waiting for Reset World to settle=>DONE")
         
         self.dynamic_world_service_call(self.change_env_request)
         print ("Waiting for Randomise Env to settle=>")
         wait_reset_period = 3.0
-        time.sleep(wait_reset_period)
+        rospy.sleep(wait_reset_period)
         print ("Waiting for Randomise Env to settle==>DONE")
         
         

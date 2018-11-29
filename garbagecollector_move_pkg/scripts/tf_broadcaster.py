@@ -33,7 +33,7 @@ def publisher_of_tf():
             pose_now = gazebo_model_object.get_model_pose(robot_name)
         
         # Leave enough time to be sure the Gazebo Model logs have finished
-        time.sleep(1)
+        rospy.sleep(1)
         rospy.loginfo("Ready..Starting to Publish TF data now...")
         
         rate = rospy.Rate(5) # 5hz

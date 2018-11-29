@@ -71,7 +71,7 @@ def dataset_generator(models_of_interest_list, models_to_be_list, full_path_to_d
         # We Randomise Environment
         dynamic_world_service_call(change_env_request)
         rospy.logwarn("Waiting for new env to settle...")
-        time.sleep(env_change_settle_time)
+        rospy.sleep(env_change_settle_time)
         rospy.logwarn("Waiting for new env to settle")
 
 
